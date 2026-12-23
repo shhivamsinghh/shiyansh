@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Shiyansh! 🎉 | Dec 24</title>
+    
+    <!--
+    ====================================================================
+    GITHUB UPLOAD INSTRUCTIONS (Folder Structure):
+    ====================================================================
+    1. index.html          (this file)
+    2. images/             (folder containing all 10 photos below)
+       - IMG-20261223-WA0037.jpg
+       - IMG-20261223-WA0048.jpg
+       - IMG-20261223-WA0060.jpg
+       - IMG-20261223-WA0062.jpg
+       - IMG_20261223_231137_050.jpg
+       - IMG_20261223_231140_557.jpg
+       - IMG_20261223_231144_922.jpg
+       - IMG_20261223_232240.jpg
+       - IMG-20261223-WA0043.jpg
+       - IMG_20261031_054147~2.jpg
+    3. music/              (folder for background music)
+       - song.mp3          (rename your chosen birthday track to song.mp3)
+    
+    Push this folder to a GitHub repo -> Settings -> Pages -> Deploy from main!
+    ====================================================================
+    -->
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        hand: ['Caveat', 'cursive'],
+                    },
+                    colors: {
+                        midnight: '#09090f',
+                        cardbg: 'rgba(20, 20, 32, 0.72)',
+                        gold: '#f5b73b',
+                        amberGlow: '#ff9500',
+                        neonViolet: '#9d4edd',
+                        electricPink: '#ff4d8d',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 7s ease-in-out 2s infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'marquee': 'marquee 22s linear infinite',
+                        'flicker': 'flicker 0.15s infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-14px) rotate(2deg)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(245, 183, 59, 0.35), 0 0 40px rgba(157, 78, 221, 0.15)' },
+                            '50%': { boxShadow: '0 0 35px rgba(245, 183, 59, 0.65), 0 0 60px rgba(157, 78, 221, 0.35)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        flicker: {
+                            '0%': { transform: 'scaleY(1) skewX(-2deg)', opacity: '0.95' },
+                            '100%': { transform: 'scaleY(1.12) skewX(3deg)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090f;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(157, 78, 221, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 85% 25%, rgba(245, 183, 59, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 50% 85%, rgba(255, 77, 141, 0.10) 0%, transparent 45%);
+            color: #f4f4f8;
+            overflow-x: hidden;
+        }
+
+        /* Subtle grid overlay */
+        .bg-grid {
+            background-size: 42px 42px;
+            background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+        }
+
+        .glass {
+            background: rgba(20, 20, 34, 0.68);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-gold {
+            background: linear-gradient(135deg, rgba(245, 183, 59, 0.12), rgba(157, 78, 221, 0.08));
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(245, 183, 59, 0.3);
+        }
+
+        /* Glitch / playful hover effect for nickname badge */
+        .glitch-text:hover {
+            text-shadow: 2px 0 #ff4d8d, -2px 0 #9d4edd;
+        }
+
+        /* Shake animation for slang buttons */
+        @keyframes shakeBtn {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-5px) rotate(-2deg); }
+            40% { transform: translateX(5px) rotate(2deg); }
+            60% { transform: translateX(-4px) rotate(-1deg); }
+            80% { transform: translateX(4px) rotate(1deg); }
+        }
+        .shake-it {
+            animation: shakeBtn 0.4s ease-in-out;
+        }
+
+        /* Envelope Animation */
+        .letter-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(-20px) scale(0.96);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .letter-open .letter-content {
+            max-height: 2200px;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .envelope-flap {
+            transition: transform 0.6s ease;
+            transform-origin: top;
+        }
+        .letter-open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Smoke puff when candle blown out */
+        @keyframes smokeRise {
+            0% { transform: translateY(0) scale(0.6); opacity: 0.7; }
+            100% { transform: translateY(-38px) scale(1.9); opacity: 0; }
+        }
+        .smoke-puff {
+            animation: smokeRise 1.2s ease-out forwards;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.7s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Polaroid hover */
+        .polaroid {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .polaroid:hover {
+            transform: translateY(-8px) scale(1.02) rotate(0deg) !important;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55), 0 0 25px rgba(245, 183, 59, 0.25);
+            z-index: 20;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-midnight bg-grid relative">
+
+    <!-- Hidden Audio Element for GitHub music/song.mp3 -->
+    <audio id="bgMusic" src="music/song.mp3" loop preload="metadata"></audio>
+
+    <!-- Floating Ambient Particles Canvas -->
+    <canvas id="bgParticles" class="fixed inset-0 pointer-events-none z-0 opacity-45"></canvas>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed top-6 right-4 sm:right-6 z-50 flex flex-col gap-3 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+    <!-- Top Marquee Ticker -->
+    <div class="relative z-20 bg-gradient-to-r from-neonViolet/25 via-gold/20 to-electricPink/25 border-b border-white/10 overflow-hidden py-2">
+        <div class="flex whitespace-nowrap animate-marquee text-xs sm:text-sm font-display tracking-wider uppercase text-gold/90">
+            <span class="mx-6">🎉 HAPPY BIRTHDAY SHIYANSH • 24 DECEMBER</span>
+            <span class="mx-6 text-white">🔥 AKA L@wde (WITH LOVE, BRO)</span>
+            <span class="mx-6">🏫 DE PAUL SCHOOL LEGEND</span>
+            <span class="mx-6 text-neonViolet font-bold">⚡ "BAAL PAAD LEGA"</span>
+            <span class="mx-6">😎 "DARTA HAI KYA?"</span>
+            <span class="mx-6 text-electricPink font-bold">🚨 "DHAMKI DE RAHA HAI?"</span>
+            <span class="mx-6">📍 "GURGAON AA!"</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="mx-6">🎉 HAPPY BIRTHDAY SHIYANSH • 24 DECEMBER</span>
+            <span class="mx-6 text-white">🔥 AKA L@wde (WITH LOVE, BRO)</span>
+            <span class="mx-6">🏫 DE PAUL SCHOOL LEGEND</span>
+            <span class="mx-6 text-neonViolet font-bold">⚡ "BAAL PAAD LEGA"</span>
+            <span class="mx-6">😎 "DARTA HAI KYA?"</span>
+            <span class="mx-6 text-electricPink font-bold">🚨 "DHAMKI DE RAHA HAI?"</span>
+            <span class="mx-6">📍 "GURGAON AA!"</span>
+        </div>
+    </div>
+
+    <!-- Quick Navigation -->
+    <nav class="sticky top-0 z-30 glass border-b border-white/10 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <a href="#top" class="font-display font-bold text-lg sm:text-xl flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold to-neonViolet flex items-center justify-center text-midnight font-black text-sm">S</span>
+                <span>Shiyansh<span class="text-gold">.24</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
+                <a href="#origin" class="hover:text-gold transition">Origin Story</a>
+                <a href="#slangs" class="hover:text-gold transition">Iconic Slangs</a>
+                <a href="#gallery" class="hover:text-gold transition">Memory Lane</a>
+                <a href="#letter" class="hover:text-gold transition">Special Letter</a>
+                <a href="#cake" class="hover:text-gold transition">Blow Candles</a>
+            </div>
+            <button onclick="openGithubNote()" class="text-xs px-3 py-1.5 rounded-full glass border border-gold/30 text-gold hover:bg-gold/10 transition flex items-center gap-1.5">
+                <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i>
+                <span>Setup Info</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="top" class="relative z-10">
+
+        <!-- 1. HERO SECTION -->
+        <section class="min-h-[88vh] flex flex-col items-center justify-center text-center px-4 py-16 sm:py-20 relative">
+            <!-- Playful Floating Slang Stickers -->
+            <button onclick="triggerSlang('baal')" class="hidden lg:flex items-center gap-1.5 absolute top-20 left-[8%] px-3.5 py-1.5 rounded-full glass border border-neonViolet/40 text-xs font-semibold text-purple-200 animate-float hover:scale-110 transition cursor-pointer">
+                💥 "baal paad lega"
+            </button>
+            <button onclick="triggerSlang('gurgaon')" class="hidden lg:flex items-center gap-1.5 absolute top-28 right-[9%] px-3.5 py-1.5 rounded-full glass border border-gold/40 text-xs font-semibold text-gold animate-float-delayed hover:scale-110 transition cursor-pointer">
+                📍 "gurgaon aa"
+            </button>
+            <button onclick="triggerSlang('darta')" class="hidden lg:flex items-center gap-1.5 absolute bottom-24 left-[11%] px-3.5 py-1.5 rounded-full glass border border-electricPink/40 text-xs font-semibold text-pink-200 animate-float-delayed hover:scale-110 transition cursor-pointer">
+                🤨 "darta hai kya"
+            </button>
+            <button onclick="triggerSlang('dhamki')" class="hidden lg:flex items-center gap-1.5 absolute bottom-28 right-[12%] px-3.5 py-1.5 rounded-full glass border border-amberGlow/40 text-xs font-semibold text-amber-200 animate-float hover:scale-110 transition cursor-pointer">
+                🚨 "dhamki de raha hai"
+            </button>
+
+            <!-- Cheeky Subtitle Badge -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full glass-gold text-gold text-xs sm:text-sm font-medium mb-6 shadow-lg">
+                <span>📅 24th December</span>
+                <span class="opacity-40">•</span>
+                <span>Almost 8 Years of Brotherhood</span>
+                <span class="opacity-40">•</span>
+                <span>DE PAUL SCHOOL Legend</span>
+            </div>
+
+            <!-- Big Celebratory Headline -->
+            <h1 class="font-display font-bold text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-tight mb-5">
+                Happy Birthday,<br>
+                <span class="bg-gradient-to-r from-gold via-amberGlow to-neonViolet bg-clip-text text-transparent">
+                    Shiyansh!
+                </span> 🎉
+            </h1>
+
+            <!-- Nickname Badge -->
+            <div class="mb-7">
+                <span onclick="triggerNickToast()" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/15 hover:border-electricPink/60 transition glitch-text text-sm sm:text-base font-display font-semibold text-gray-200">
+                    <span class="w-2 h-2 rounded-full bg-electricPink animate-ping"></span>
+                    <span>AKA <span class="text-electricPink font-bold">L@wde</span> (with love, bro ❤️)</span>
+                </span>
+            </div>
+
+            <p class="max-w-2xl text-gray-300 text-base sm:text-lg leading-relaxed mb-10">
+                From two kids walking the halls of <span class="text-white font-semibold">DE PAUL SCHOOL</span> to becoming brothers for life since 6th class. Here’s to the unforgettable memories, endless bakchodi, and the big brother energy you’ve always had!
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <button onclick="celebrateNow()" class="group px-8 py-4 rounded-2xl bg-gradient-to-r from-gold via-amberGlow to-neonViolet text-midnight font-display font-bold text-base sm:text-lg shadow-xl animate-pulse-glow hover:scale-105 active:scale-95 transition flex items-center gap-2.5 cursor-pointer">
+                    <i data-lucide="party-popper" class="w-5 h-5"></i>
+                    <span>Launch Confetti & Celebrate</span>
+                </button>
+                <a href="#letter" class="px-7 py-4 rounded-2xl glass border border-white/15 hover:border-gold/50 text-white font-display font-semibold text-base transition flex items-center gap-2 hover:bg-white/5">
+                    <i data-lucide="mail-open" class="w-5 h-5 text-gold"></i>
+                    <span>Read Special Letter</span>
+                </a>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="mt-14 flex flex-col items-center gap-2 text-xs text-gray-400 animate-bounce">
+                <span>Scroll for memories</span>
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </div>
+        </section>
+
+        <!-- 2. OUR ORIGIN STORY (TIMELINE) -->
+        <section id="origin" class="max-w-5xl mx-auto px-4 py-20 reveal">
+            <div class="text-center mb-14">
+                <span class="text-xs font-display uppercase tracking-widest text-gold font-semibold">The Brotherhood Chronicles</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl mt-2">From Same School to Best Friends</h2>
+                <p class="text-gray-400 mt-3 max-w-xl mx-auto">DE PAUL SCHOOL didn’t just give us homework — it gave me a brother for life.</p>
+            </div>
+
+            <div class="relative border-l-2 border-gold/30 ml-4 sm:ml-1/2 sm:-translate-x-[1px] space-y-10 pl-8 sm:pl-0">
+                <!-- Timeline Item 1 -->
+                <div class="relative sm:grid sm:grid-cols-2 sm:gap-10 items-center">
+                    <div class="hidden sm:block text-right pr-6">
+                        <span class="text-xs font-bold uppercase tracking-wider text-neonViolet">Chapter 01 • The Early Days</span>
+                        <h3 class="font-display font-bold text-2xl mt-1">Same School Since Day 1</h3>
+                        <p class="text-gray-300 text-sm mt-2 leading-relaxed">
+                            We were in <span class="text-white font-semibold">DE PAUL SCHOOL</span> right from the beginning, crossing paths in corridors and assemblies long before we knew we’d become inseparable.
+                        </p>
+                    </div>
+                    <div class="absolute -left-[41px] sm:left-1/2 sm:-translate-x-1/2 w-5 h-5 rounded-full bg-gold border-4 border-midnight shadow-lg shadow-gold/40"></div>
+                    <div class="glass rounded-2xl p-6 border border-white/10 hover:border-gold/40 transition sm:ml-6">
+                        <div class="sm:hidden mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-neonViolet">Chapter 01 • The Early Days</span>
+                            <h3 class="font-display font-bold text-xl mt-0.5">Same School Since Day 1</h3>
+                            <p class="text-gray-300 text-sm mt-2">We were in DE PAUL SCHOOL from the very start, not knowing what legends we’d become together.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-neonViolet/20 text-neonViolet flex items-center justify-center shrink-0">
+                                <i data-lucide="school" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="font-display font-semibold text-white">DE PAUL SCHOOL Era</p>
+                                <p class="text-xs text-gray-400">Uniforms, assemblies & zero idea of the chaos ahead.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative sm:grid sm:grid-cols-2 sm:gap-10 items-center">
+                    <div class="glass rounded-2xl p-6 border border-gold/25 hover:border-gold/60 transition sm:mr-6 order-2 sm:order-1">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-11 h-11 rounded-xl bg-gold/20 text-gold flex items-center justify-center shrink-0">
+                                <i data-lucide="handshake" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="font-display font-semibold text-white">The Historic 6th Class Proposal</p>
+                                <p class="text-xs text-gray-400">First day we actually talked!</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            I still laugh remembering it — you literally walked up to me and asked to be my best friend! Haha, we were way too young, but honestly? Best deal I ever accepted.
+                        </p>
+                    </div>
+                    <div class="absolute -left-[41px] sm:left-1/2 sm:-translate-x-1/2 w-5 h-5 rounded-full bg-neonViolet border-4 border-midnight shadow-lg shadow-neonViolet/40"></div>
+                    <div class="hidden sm:block pl-6 order-1 sm:order-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold">Chapter 02 • 6th Class</span>
+                        <h3 class="font-display font-bold text-2xl mt-1">“Bestfriend banega?”</h3>
+                        <p class="text-gray-400 text-sm mt-2">Little did we know that one random conversation in 6th class would turn into almost 8 years of pure brotherhood.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative sm:grid sm:grid-cols-2 sm:gap-10 items-center">
+                    <div class="hidden sm:block text-right pr-6">
+                        <span class="text-xs font-bold uppercase tracking-wider text-electricPink">Chapter 03 • Almost 8 Years Later</span>
+                        <h3 class="font-display font-bold text-2xl mt-1">Big Brother Energy Always</h3>
+                        <p class="text-gray-300 text-sm mt-2 leading-relaxed">
+                            Through every high, low, dumb plan, and unforgettable memory — you’ve always had my back like a real big brother. (Even while threatening <span class="text-gold font-medium">“gurgaon aa”</span>!)
+                        </p>
+                    </div>
+                    <div class="absolute -left-[41px] sm:left-1/2 sm:-translate-x-1/2 w-5 h-5 rounded-full bg-electricPink border-4 border-midnight shadow-lg shadow-electricPink/40"></div>
+                    <div class="glass rounded-2xl p-6 border border-white/10 hover:border-electricPink/50 transition sm:ml-6">
+                        <div class="sm:hidden mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-electricPink">Chapter 03 • Almost 8 Years Later</span>
+                            <h3 class="font-display font-bold text-xl mt-0.5">Big Brother Energy Always</h3>
+                            <p class="text-gray-300 text-sm mt-2">Almost 8 years later, you’re still my go-to brother for every laugh and every tough day.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-electricPink/20 text-electricPink flex items-center justify-center shrink-0">
+                                <i data-lucide="crown" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="font-display font-semibold text-white">8 Years & Counting</p>
+                                <p class="text-xs text-gray-400">More memories, more trips, more roast sessions ahead.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ICONIC SLANGS & SOUNDBOARD -->
+        <section id="slangs" class="max-w-5xl mx-auto px-4 py-20 reveal">
+            <div class="glass-gold rounded-3xl p-6 sm:p-10 md:p-12 border border-gold/25 relative overflow-hidden">
+                <div class="text-center mb-10">
+                    <span class="inline-block px-3 py-1 rounded-full bg-neonViolet/25 text-purple-200 text-xs font-display font-bold uppercase tracking-wider mb-3">
+                        Warning: High Dhamki Levels
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl">The Official Shiyansh Slang Board</h2>
+                    <p class="text-gray-300 mt-3 text-sm sm:text-base">Click any button below to experience authentic <span class="text-gold font-semibold">L@wde</span> dialogue delivery.</p>
+                </div>
+
+                <!-- 4 Slang Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-8">
+                    <button id="btn-baal" onclick="triggerSlang('baal', this)" class="group p-5 rounded-2xl glass border border-neonViolet/40 hover:border-neonViolet hover:bg-neonViolet/15 transition text-left cursor-pointer active:scale-95">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-display font-bold text-xl text-purple-200 group-hover:text-white">"baal paad lega"</span>
+                            <span class="text-2xl">💥</span>
+                        </div>
+                        <p class="text-xs text-gray-400">Tap to deploy ultimate confidence defense</p>
+                    </button>
+
+                    <button id="btn-darta" onclick="triggerSlang('darta', this)" class="group p-5 rounded-2xl glass border border-electricPink/40 hover:border-electricPink hover:bg-electricPink/15 transition text-left cursor-pointer active:scale-95">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-display font-bold text-xl text-pink-200 group-hover:text-white">"darta hai kya"</span>
+                            <span class="text-2xl">🤨</span>
+                        </div>
+                        <p class="text-xs text-gray-400">Tap to question someone's entire courage</p>
+                    </button>
+
+                    <button id="btn-dhamki" onclick="triggerSlang('dhamki', this)" class="group p-5 rounded-2xl glass border border-amberGlow/40 hover:border-amberGlow hover:bg-amberGlow/15 transition text-left cursor-pointer active:scale-95">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-display font-bold text-xl text-amber-200 group-hover:text-white">"dhamki de raha hai"</span>
+                            <span class="text-2xl">🚨</span>
+                        </div>
+                        <p class="text-xs text-gray-400">Tap to escalate the argument instantly</p>
+                    </button>
+
+                    <button id="btn-gurgaon" onclick="triggerSlang('gurgaon', this)" class="group p-5 rounded-2xl glass border border-gold/40 hover:border-gold hover:bg-gold/15 transition text-left cursor-pointer active:scale-95">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-display font-bold text-xl text-gold group-hover:text-white">"gurgaon aa"</span>
+                            <span class="text-2xl">📍</span>
+                        </div>
+                        <p class="text-xs text-gray-400">Tap to summon location boss fight</p>
+                    </button>
+                </div>
+
+                <!-- Random Generator Output -->
+                <div class="bg-midnight/70 rounded-2xl p-5 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-center sm:text-left">
+                        <span class="text-[11px] uppercase tracking-widest text-gold font-bold">Random Dialogue Output</span>
+                        <p id="randomDialogueText" class="text-gray-200 font-medium text-sm sm:text-base mt-1">
+                            Hit the button to generate a certified Shiyansh scenario...
+                        </p>
+                    </div>
+                    <button onclick="randomDialogue()" class="shrink-0 px-5 py-3 rounded-xl bg-gold text-midnight font-display font-bold text-sm hover:bg-amberGlow transition flex items-center gap-2 cursor-pointer active:scale-95">
+                        <i data-lucide="shuffle" class="w-4 h-4"></i>
+                        <span>Random Shiyansh Dialogue</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PHOTO GALLERY / MEMORY LANE -->
+        <section id="gallery" class="max-w-6xl mx-auto px-4 py-20 reveal">
+            <div class="text-center mb-12">
+                <span class="text-xs font-display uppercase tracking-widest text-neonViolet font-semibold">Hall of Fame</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl mt-2">Memory Lane 📸</h2>
+                <p class="text-gray-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+                    Click any photo to zoom in. (If you’re previewing before uploading to GitHub, clean placeholders will show until you add your <code class="text-gold bg-white/10 px-1.5 py-0.5 rounded">images/</code> folder!)
+                </p>
+            </div>
+
+            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+                <!-- Populated dynamically by JS for clean lightbox + fallback SVG placeholders -->
+            </div>
+        </section>
+
+        <!-- 5. INTERACTIVE SPECIAL LETTER -->
+        <section id="letter" class="max-w-3xl mx-auto px-4 py-20 reveal">
+            <div class="text-center mb-10">
+                <span class="text-xs font-display uppercase tracking-widest text-electricPink font-semibold">Straight From The Heart</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl mt-2">A Special Letter For You</h2>
+                <p class="text-gray-400 mt-2 text-sm">Click the sealed envelope below to open it.</p>
+            </div>
+
+            <div id="envelopeWrapper" class="relative">
+                <!-- Envelope Header / Toggle Button -->
+                <div onclick="toggleLetter()" class="cursor-pointer glass rounded-3xl p-6 sm:p-8 border border-gold/35 hover:border-gold transition text-center relative overflow-hidden group">
+                    <div class="envelope-flap inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-gold to-amberGlow text-midnight shadow-lg mb-4 group-hover:scale-110 transition">
+                        <i data-lucide="mail" class="w-8 h-8"></i>
+                    </div>
+                    <h3 id="envelopeTitle" class="font-display font-bold text-xl sm:text-2xl text-white">Tap to Unseal Your Birthday Letter 💌</h3>
+                    <p id="envelopeSubtitle" class="text-xs sm:text-sm text-gray-400 mt-1">No "darta hai kya" — open it, bro.</p>
+                </div>
+
+                <!-- Revealed Letter Paper -->
+                <div class="letter-content mt-4">
+                    <div class="bg-[#fdf8ee] text-[#231f20] rounded-3xl p-7 sm:p-12 shadow-2xl border-2 border-gold/40 relative">
+                        <!-- Subtle tape decoration -->
+                        <div class="w-24 h-6 bg-gold/40 rotate-[-2deg] rounded-sm mx-auto -mt-10 sm:-mt-14 mb-6 shadow-sm"></div>
+
+                        <p class="font-hand text-3xl sm:text-4xl font-bold text-[#8a5a00] mb-4">Dear Shiyansh,</p>
+
+                        <div class="font-hand text-2xl sm:text-[27px] leading-relaxed space-y-4 text-[#2c2520]">
+                            <p>
+                                Happy Birthday, bhai! 🎉 It’s honestly crazy to think that we’ve been in the same school since the very start — good old DE PAUL SCHOOL — and yet I still remember the exact day we first talked in 6th class when you walked up to me and asked to be best friends.
+                            </p>
+                            <p>
+                                Haha, we were so young and clueless back then, and now look at us — almost 8 years later, still standing by each other like nothing can ever break this bond.
+                            </p>
+                            <p>
+                                I just want to genuinely thank you for all the unforgettable times you’ve given me so far. For every late-night talk, every stupid joke, every memory we’ve built, and most importantly, for always being there for me like a real big brother. Whenever things got messy or tough, knowing you had my back always made everything feel lighter.
+                            </p>
+                            <p>
+                                I hope this new year of your life brings you crazy success, peace, good health, and everything you’ve ever wished for. You deserve the absolute best, brother.
+                            </p>
+                            <p class="text-[#7c2d12]">
+                                Aur sun, zyada emotional mat hona — warna <span class="underline decoration-amber-500">baal paad lega</span>? Darta hai kya? 😂 Happy Birthday mere <span class="font-bold">L@wde</span>, party due hai aur agli baar milte hain… chahe <span class="underline decoration-amber-500">gurgaon aa</span> bolna pade!
+                            </p>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-amber-900/15 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                            <div>
+                                <p class="font-hand text-2xl sm:text-3xl text-[#2c2520]">With endless love & respect,</p>
+                                <p class="font-hand text-3xl sm:text-4xl font-bold text-[#8a5a00]">Forever your brother / best friend ❤️</p>
+                            </div>
+                            <span class="font-display text-xs uppercase tracking-widest text-amber-800/70">24 • 12 • 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. INTERACTIVE MINI-SECTION: BLOW OUT THE CANDLES -->
+        <section id="cake" class="max-w-3xl mx-auto px-4 py-20 text-center reveal">
+            <div class="glass rounded-3xl p-8 sm:p-12 border border-white/10">
+                <span class="text-xs font-display uppercase tracking-widest text-gold font-semibold">Make a Wish</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl mt-2">Blow Out The Candles 🎂</h2>
+                <p id="cakeStatus" class="text-gray-300 mt-2 text-sm sm:text-base">Click each glowing flame to blow it out & unlock your birthday wish!</p>
+
+                <!-- CSS Birthday Cake -->
+                <div class="mt-16 mb-8 flex flex-col items-center justify-center relative select-none">
+                    <!-- Candles Row -->
+                    <div class="flex items-end justify-center gap-6 sm:gap-8 mb-[-6px] z-10">
+                        <!-- 3 Interactive Candles -->
+                        <div class="flex flex-col items-center cursor-pointer group" onclick="blowCandle(0)">
+                            <div id="smoke-0" class="w-4 h-4 rounded-full bg-gray-300/70 opacity-0 absolute -top-6"></div>
+                            <div id="flame-0" class="w-4 h-7 rounded-full bg-gradient-to-t from-amberGlow via-yellow-300 to-white shadow-[0_0_20px_#ff9500] animate-flicker mb-1 transition-all"></div>
+                            <div class="w-3.5 h-12 rounded-t-sm bg-gradient-to-b from-pink-400 to-neonViolet border border-white/20"></div>
+                        </div>
+                        <div class="flex flex-col items-center cursor-pointer group" onclick="blowCandle(1)">
+                            <div id="smoke-1" class="w-4 h-4 rounded-full bg-gray-300/70 opacity-0 absolute -top-6"></div>
+                            <div id="flame-1" class="w-4 h-7 rounded-full bg-gradient-to-t from-amberGlow via-yellow-300 to-white shadow-[0_0_20px_#ff9500] animate-flicker mb-1 transition-all"></div>
+                            <div class="w-3.5 h-14 rounded-t-sm bg-gradient-to-b from-gold to-amberGlow border border-white/20"></div>
+                        </div>
+                        <div class="flex flex-col items-center cursor-pointer group" onclick="blowCandle(2)">
+                            <div id="smoke-2" class="w-4 h-4 rounded-full bg-gray-300/70 opacity-0 absolute -top-6"></div>
+                            <div id="flame-2" class="w-4 h-7 rounded-full bg-gradient-to-t from-amberGlow via-yellow-300 to-white shadow-[0_0_20px_#ff9500] animate-flicker mb-1 transition-all"></div>
+                            <div class="w-3.5 h-12 rounded-t-sm bg-gradient-to-b from-blue-400 to-neonViolet border border-white/20"></div>
+                        </div>
+                    </div>
+
+                    <!-- Top Layer -->
+                    <div class="w-48 sm:w-56 h-14 rounded-t-2xl bg-gradient-to-r from-[#5a2d1b] via-[#6e3822] to-[#4a2415] border-t-8 border-[#fce7f3] shadow-lg relative overflow-hidden">
+                        <div class="absolute top-0 left-3 w-4 h-5 bg-[#fce7f3] rounded-b-full"></div>
+                        <div class="absolute top-0 left-12 w-5 h-7 bg-[#fce7f3] rounded-b-full"></div>
+                        <div class="absolute top-0 right-14 w-4 h-6 bg-[#fce7f3] rounded-b-full"></div>
+                        <div class="absolute top-0 right-4 w-5 h-5 bg-[#fce7f3] rounded-b-full"></div>
+                    </div>
+                    <!-- Bottom Layer -->
+                    <div class="w-64 sm:w-72 h-20 rounded-b-2xl rounded-t-md bg-gradient-to-r from-[#3f1d12] via-[#542819] to-[#36180f] border-t-4 border-gold/70 shadow-2xl flex items-center justify-center">
+                        <span class="font-hand text-2xl text-gold/95 tracking-wide">Happy Birthday Shiyansh!</span>
+                    </div>
+                    <!-- Plate -->
+                    <div class="w-72 sm:w-80 h-3 bg-gradient-to-r from-gray-500 via-gray-200 to-gray-500 rounded-full mt-0.5 shadow-xl"></div>
+                </div>
+
+                <button id="relightBtn" onclick="relightCandles()" class="hidden mx-auto px-5 py-2.5 rounded-xl glass border border-gold/40 text-gold text-sm font-semibold hover:bg-gold/10 transition cursor-pointer">
+                    Relight Candles 🔥
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 7. FOOTER -->
+    <footer class="relative z-10 border-t border-white/10 bg-midnight/80 py-10 px-4 text-center">
+        <p class="font-display text-sm sm:text-base text-gray-300">
+            Made with brotherhood for <span class="text-gold font-bold">Shiyansh (L@wde)</span> • Dec 24 • DE PAUL SCHOOL Class of Legends
+        </p>
+        <p class="text-xs text-gray-500 mt-2">
+            Almost 8 years down, forever to go. Don’t forget to put <code class="text-gray-400">music/song.mp3</code> & <code class="text-gray-400">images/</code> in your GitHub repo!
+        </p>
+    </footer>
+
+    <!-- Floating Sleek Music Player Widget (Fixed Bottom-Right) -->
+    <div id="musicWidget" class="fixed bottom-4 right-4 z-40 glass border border-gold/35 rounded-2xl p-3 sm:p-3.5 shadow-2xl flex items-center gap-3 max-w-[270px] sm:max-w-xs">
+        <button id="musicToggleBtn" onclick="toggleMusic()" class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold to-amberGlow text-midnight flex items-center justify-center shrink-0 hover:scale-105 active:scale-95 transition cursor-pointer shadow-lg">
+            <i id="musicIcon" data-lucide="play" class="w-5 h-5 fill-current"></i>
+        </button>
+        <div class="min-w-0 pr-1">
+            <p class="font-display font-bold text-xs sm:text-sm text-white truncate">Birthday Anthem 🎵</p>
+            <p id="musicStatusText" class="text-[11px] text-gray-400 truncate">music/song.mp3 • Tap to play</p>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal for Gallery -->
+    <div id="lightboxModal" onclick="closeLightbox(event)" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="relative max-w-3xl w-full flex flex-col items-center">
+            <button onclick="forceCloseLightbox()" class="absolute -top-12 right-0 text-white/80 hover:text-gold transition p-2 cursor-pointer">
+                <i data-lucide="x" class="w-7 h-7"></i>
+            </button>
+            <img id="lightboxImg" src="" alt="Memory" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl border border-white/15 object-contain">
+            <p id="lightboxCaption" class="text-white font-display text-base sm:text-lg mt-4 text-center"></p>
+        </div>
+    </div>
+
+    <!-- GitHub Setup Info Modal -->
+    <div id="githubModal" onclick="if(event.target === this) closeGithubNote()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="glass border border-gold/40 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-xl text-gold flex items-center gap-2">
+                    <i data-lucide="folder-git-2" class="w-5 h-5"></i> GitHub Setup Guide
+                </h3>
+                <button onclick="closeGithubNote()" class="text-gray-400 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-sm text-gray-300 mb-4">To make all photos and music play perfectly on GitHub Pages, organize your repository like this:</p>
+            <pre class="bg-midnight/90 border border-white/10 rounded-xl p-4 text-xs text-gold font-mono overflow-x-auto leading-relaxed">
+my-repo/
+├── index.html
+├── music/
+│   └── song.mp3   (drop your track here)
+└── images/
+    ├── IMG-20261223-WA0037.jpg
+    ├── IMG-20261223-WA0048.jpg
+    ├── IMG-20261223-WA0060.jpg
+    ├── IMG-20261223-WA0062.jpg
+    ├── IMG_20261223_231137_050.jpg
+    ├── IMG_20261223_231140_557.jpg
+    ├── IMG_20261223_231144_922.jpg
+    ├── IMG_20261223_232240.jpg
+    ├── IMG-20261223-WA0043.jpg
+    └── IMG_20261031_054147~2.jpg</pre>
+            <button onclick="closeGithubNote()" class="mt-6 w-full py-3 rounded-xl bg-gold text-midnight font-display font-bold text-sm hover:bg-amberGlow transition cursor-pointer">
+                Got it, bro!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Gallery Data (all 10 exact filenames + funny/nostalgic captions)
+        const photos = [
+            {
+                src: "images/IMG-20261223-WA0043.jpg",
+                caption: "Legend from Day 1 — DE PAUL SCHOOL vibes 🏫",
+                tag: "OG Childhood",
+                tilt: "-rotate-1"
+            },
+            {
+                src: "images/IMG-20261223-WA0037.jpg",
+                caption: "Two brothers, zero plans, 100% vibes 😎",
+                tag: "Brotherhood",
+                tilt: "rotate-1"
+            },
+            {
+                src: "images/IMG_20261031_054147~2.jpg",
+                caption: "Happy Birthday Bhai! Cake time forever 🎂",
+                tag: "Birthday Boy",
+                tilt: "-rotate-2"
+            },
+            {
+                src: "images/IMG-20261223-WA0062.jpg",
+                caption: "Anonymous bros ready for Gurgaon 🎭",
+                tag: "Gurgaon Aa",
+                tilt: "rotate-2"
+            },
+            {
+                src: "images/IMG-20261223-WA0048.jpg",
+                caption: "Monochrome main character energy ⚡",
+                tag: "Hero Shot",
+                tilt: "-rotate-1"
+            },
+            {
+                src: "images/IMG-20261223-WA0060.jpg",
+                caption: "Mall mirror check: Drip approved ✅",
+                tag: "Classic Duo",
+                tilt: "rotate-1"
+            },
+            {
+                src: "images/IMG_20261223_231137_050.jpg",
+                caption: "Green blazer & full CEO mode 💼",
+                tag: "Sharp Look",
+                tilt: "-rotate-1"
+            },
+            {
+                src: "images/IMG_20261223_231140_557.jpg",
+                caption: "Mirror selfie before saying 'baal paad lega' 📸",
+                tag: "Throwback",
+                tilt: "rotate-2"
+            },
+            {
+                src: "images/IMG_20261223_231144_922.jpg",
+                caption: "Double trouble energy in one frame 🔥",
+                tag: "Side Profile",
+                tilt: "-rotate-2"
+            },
+            {
+                src: "images/IMG_20261223_232240.jpg",
+                caption: "Night view + headphones + unforgettable times 🌃",
+                tag: "Night Out",
+                tilt: "rotate-1"
+            }
+        ];
+
+        // Generate inline SVG fallback data URI for photos not yet uploaded
+        function getFallbackSVG(title) {
+            const safeTitle = encodeURIComponent(title);
+            return `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231e1b4b'/%3E%3Cstop offset='100%25' stop-color='%234c1d95'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='600' fill='url(%23g)'/%3E%3Ccircle cx='300' cy='250' r='54' fill='%23f5b73b' fill-opacity='0.2'/%3E%3Ctext x='50%25' y='44%25' dominant-baseline='middle' text-anchor='middle' font-size='48'%3E📸%3C/text%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23f5b73b' font-family='sans-serif' font-weight='bold' font-size='22'%3E${safeTitle}%3C/text%3E%3Ctext x='50%25' y='63%25' dominant-baseline='middle' text-anchor='middle' fill='%23d1d5db' font-family='sans-serif' font-size='15'%3EUpload to images/ folder on GitHub%3C/text%3E%3C/svg%3E`;
+        }
+
+        // Render Gallery
+        const galleryGrid = document.getElementById('galleryGrid');
+        photos.forEach((p, idx) => {
+            const card = document.createElement('div');
+            card.className = `polaroid bg-[#f8f5ef] p-3 pb-4 rounded-xl shadow-xl cursor-pointer transform ${p.tilt}`;
+            const fallback = getFallbackSVG(p.tag);
+            card.onclick = () => openLightbox(p.src, p.caption, fallback);
+            card.innerHTML = `
+                <div class="relative overflow-hidden rounded-lg aspect-[4/4] bg-[#141422]">
+                    <img src="${p.src}" alt="${p.caption}" loading="lazy"
+                         onerror="this.onerror=null; this.src='${fallback}';"
+                         class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                    <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-midnight/80 text-gold text-[10px] font-display font-bold uppercase tracking-wider backdrop-blur-sm">
+                        ${p.tag}
+                    </span>
+                </div>
+                <p class="font-hand text-xl sm:text-2xl text-[#231f20] mt-3 px-1 leading-snug text-center">${p.caption}</p>
+            `;
+            galleryGrid.appendChild(card);
+        });
+
+        // Lightbox Controls
+        function openLightbox(src, caption, fallback) {
+            const modal = document.getElementById('lightboxModal');
+            const img = document.getElementById('lightboxImg');
+            img.onerror = function() { this.onerror = null; this.src = fallback; };
+            img.src = src;
+            document.getElementById('lightboxCaption').textContent = caption;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeLightbox(e) {
+            if (e.target.id === 'lightboxModal') forceCloseLightbox();
+        }
+        function forceCloseLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // GitHub Setup Modal
+        function openGithubNote() {
+            const m = document.getElementById('githubModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeGithubNote() {
+            const m = document.getElementById('githubModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // Toast Notification System
+        function showToast(title, message, borderColor = 'border-gold/50') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto glass ${borderColor} rounded-2xl p-4 shadow-2xl transform translate-x-10 opacity-0 transition-all duration-300`;
+            toast.innerHTML = `
+                <p class="font-display font-bold text-sm text-gold">${title}</p>
+                <p class="text-xs text-gray-200 mt-1 leading-relaxed">${message}</p>
+            `;
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-x-10', 'opacity-0');
+            });
+            setTimeout(() => {
+                toast.classList.add('translate-x-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+
+        // Slang Data & Interactions
+        const slangs = {
+            baal: {
+                title: '💥 "baal paad lega"',
+                msg: 'System Alert: Shiyansh has entered supreme confidence mode. Zero damage taken!',
+                color: 'border-neonViolet/70'
+            },
+            darta: {
+                title: '🤨 "darta hai kya"',
+                msg: 'Courage check failed! Bhai, seedha cake kaat aur party de.',
+                color: 'border-electricPink/70'
+            },
+            dhamki: {
+                title: '🚨 "dhamki de raha hai"',
+                msg: 'Breaking News: DE PAUL SCHOOL legend just escalated the roast to level 99!',
+                color: 'border-amberGlow/70'
+            },
+            gurgaon: {
+                title: '📍 "gurgaon aa"',
+                msg: 'GPS locked: Gurgaon... bhai thand bahut hai, pehle cake khila!',
+                color: 'border-gold/70'
+            }
+        };
+
+        function triggerSlang(key, btnEl = null) {
+            const s = slangs[key];
+            if (!s) return;
+            if (btnEl) {
+                btnEl.classList.remove('shake-it');
+                void btnEl.offsetWidth;
+                btnEl.classList.add('shake-it');
+            }
+            showToast(s.title, s.msg, s.color);
+            confetti({
+                particleCount: 28,
+                spread: 60,
+                origin: { y: 0.7 },
+                colors: ['#f5b73b', '#9d4edd', '#ff4d8d']
+            });
+        }
+
+        function triggerNickToast() {
+            showToast('🔥 L@wde Certified', 'Almost 8 years of calling you that with pure brotherly love. Happy Birthday Shiyansh!', 'border-electricPink/70');
+        }
+
+        const randomScenarios = [
+            'When someone disagrees for 0.2 seconds → "baal paad lega?" 💥',
+            'When you hesitate before a dumb plan → "darta hai kya?" 🤨',
+            'When the roast hits too close to home → "dhamki de raha hai?" 🚨',
+            'When words fail over WhatsApp → "gurgaon aa!" 📍',
+            'Birthday edition: "Cake kaatne se darta hai kya? Baal paad lega, party kab hai L@wde?" 🎉'
+        ];
+
+        function randomDialogue() {
+            const pick = randomScenarios[Math.floor(Math.random() * randomScenarios.length)];
+            const el = document.getElementById('randomDialogueText');
+            el.style.opacity = 0;
+            setTimeout(() => {
+                el.textContent = pick;
+                el.style.opacity = 1;
+            }, 150);
+            showToast('🎲 Random Shiyansh Dialogue', pick, 'border-gold/60');
+        }
+
+        // Music Player Controls
+        const audio = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicStatusText = document.getElementById('musicStatusText');
+        let isPlaying = false;
+
+        function updateMusicIcon(playing) {
+            musicIcon.setAttribute('data-lucide', playing ? 'pause' : 'play');
+            lucide.createIcons();
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                musicStatusText.textContent = 'Paused • music/song.mp3';
+                updateMusicIcon(false);
+            } else {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    musicStatusText.textContent = 'Playing Birthday Track 🎶';
+                    updateMusicIcon(true);
+                }).catch(() => {
+                    isPlaying = false;
+                    musicStatusText.textContent = 'Add music/song.mp3 in GitHub!';
+                    showToast('🎵 Music File Not Found', 'Create a music/ folder and upload song.mp3 before deploying to GitHub so your birthday track plays here!', 'border-gold/70');
+                });
+            }
+        }
+
+        // Fullscreen Confetti & Celebrate
+        function celebrateNow() {
+            const end = Date.now() + 2500;
+            const colors = ['#f5b73b', '#ff9500', '#9d4edd', '#ff4d8d', '#ffffff'];
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 65, origin: { x: 0 }, colors });
+                confetti({ particleCount: 5, angle: 120, spread: 65, origin: { x: 1 }, colors });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            })();
+            showToast('🎉 HAPPY BIRTHDAY SHIYANSH!', '8 years of brotherhood & counting. Scroll down for surprises!', 'border-gold/80');
+            if (!isPlaying) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    musicStatusText.textContent = 'Playing Birthday Track 🎶';
+                    updateMusicIcon(true);
+                }).catch(() => {});
+            }
+        }
+
+        // Envelope Toggle
+        function toggleLetter() {
+            const wrap = document.getElementById('envelopeWrapper');
+            const title = document.getElementById('envelopeTitle');
+            const sub = document.getElementById('envelopeSubtitle');
+            const isOpen = wrap.classList.toggle('letter-open');
+            if (isOpen) {
+                title.textContent = 'Letter Opened — Read With Feelings ❤️';
+                sub.textContent = 'Tap again to fold it back.';
+                confetti({ particleCount: 35, spread: 70, origin: { y: 0.6 }, colors: ['#f5b73b', '#ff4d8d'] });
+            } else {
+                title.textContent = 'Tap to Unseal Your Birthday Letter 💌';
+                sub.textContent = 'No "darta hai kya" — open it, bro.';
+            }
+        }
+
+        // Birthday Cake Candles Logic
+        const blown = [false, false, false];
+        function blowCandle(i) {
+            if (blown[i]) return;
+            blown[i] = true;
+            const flame = document.getElementById(`flame-${i}`);
+            const smoke = document.getElementById(`smoke-${i}`);
+            flame.style.opacity = '0';
+            flame.style.transform = 'scale(0)';
+            smoke.classList.add('smoke-puff');
+
+            if (blown.every(Boolean)) {
+                document.getElementById('cakeStatus').innerHTML = '<span class="text-gold font-bold">Wish locked in! 🎉 Happy 24th Dec, Shiyansh! May all your dreams come true!</span>';
+                document.getElementById('relightBtn').classList.remove('hidden');
+                confetti({ particleCount: 110, spread: 90, origin: { y: 0.6 }, colors: ['#f5b73b', '#9d4edd', '#ff4d8d', '#ffffff'] });
+                showToast('🎂 Candles Blown Out!', 'Happy Birthday L@wde! Party kab de raha hai?', 'border-gold/80');
+            }
+        }
+        function relightCandles() {
+            for (let i = 0; i < 3; i++) {
+                blown[i] = false;
+                const flame = document.getElementById(`flame-${i}`);
+                const smoke = document.getElementById(`smoke-${i}`);
+                flame.style.opacity = '1';
+                flame.style.transform = 'scale(1)';
+                smoke.classList.remove('smoke-puff');
+            }
+            document.getElementById('cakeStatus').textContent = 'Click each glowing flame to blow it out & unlock your birthday wish!';
+            document.getElementById('relightBtn').classList.add('hidden');
+        }
+
+        // Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Ambient Floating Confetti Canvas
+        const canvas = document.getElementById('bgParticles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const pColors = ['#f5b73b', '#9d4edd', '#ff4d8d', '#ff9500'];
+        for (let i = 0; i < 28; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 3 + 1.2,
+                vy: Math.random() * 0.4 + 0.15,
+                vx: (Math.random() - 0.5) * 0.3,
+                color: pColors[Math.floor(Math.random() * pColors.length)]
+            });
+        }
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.y -= p.vy;
+                p.x += p.vx;
+                if (p.y < -10) {
+                    p.y = canvas.height + 10;
+                    p.x = Math.random() * canvas.width;
+                }
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    </script>
+</body>
+</html>
